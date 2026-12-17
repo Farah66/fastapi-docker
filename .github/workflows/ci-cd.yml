@@ -1,0 +1,32 @@
+
+name: FastAPI CI/CD Pipeline
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout source code
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install pytest httpx
+
+      - name: Run automated tests
+        run: python -m pytest -v
+
+      - name: Build Docker image
+        run: docker build -t hi-api:latest .

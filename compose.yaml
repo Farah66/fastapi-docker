@@ -1,0 +1,27 @@
+
+services:
+
+  api1:
+    build: .
+    ports:
+      - "8004:8000"
+    environment:
+      DATA_DIR: /data
+    volumes:
+      - counter-data:/data
+    networks:
+      - my-network
+
+  api2:
+    build: .
+    ports:
+      - "8005:8000"
+    networks:
+      - my-network
+
+volumes:
+  counter-data:
+
+networks:
+  my-network:
+    driver: bridge
